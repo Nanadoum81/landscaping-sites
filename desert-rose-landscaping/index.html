@@ -14,9 +14,9 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,250,242,.96);border-
 nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;margin:0 10px}
 .btn{display:inline-block;background:var(--terra);color:#fff!important;padding:14px 28px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px}
 .btn.green{background:var(--green)} .btn.light{background:var(--cream);color:var(--ink)!important}
-.hero{position:relative;color:#fff}
-.hero>img{width:100%;height:min(88vh,760px);object-fit:cover}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,30,18,.25),rgba(20,30,18,.72));display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:48px 22px 64px}
+.hero{position:relative;color:#fff;max-width:1080px;margin-inline:auto;margin-top:18px;border-radius:20px;overflow:hidden;background:#102216}
+.hero>img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center}
+.hero>.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,30,18,0)38%,rgba(20,30,18,.88));display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-top:48px;padding-inline:22px;padding-bottom:40px}
 .eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:12px;font-weight:800;color:var(--gold)}
 .hero h1{font-size:clamp(42px,7vw,84px);max-width:900px;margin:14px 0}
 .hero p{max-width:680px;font-size:19px}
@@ -48,6 +48,7 @@ footer a{color:#fff}
 #dahlia{position:fixed;right:18px;bottom:92px;z-index:61;width:min(340px,calc(100vw - 36px));background:var(--cream);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:0 20px 50px rgba(0,0,0,.25);display:none}
 #dahlia.open{display:block}
 @media(max-width:760px){.callbar{gap:2px;padding:6px;max-width:calc(100vw - 16px)}.callbar a{padding:9px 12px;font-size:14px}nav a:not(.btn){display:none}.split{grid-template-columns:1fr}.hero>img{height:78vh}section{padding:60px 0}.nav img{height:44px}}
+
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LandscapingBusiness","name":"Desert Rose Landscaping LLC","telephone":"+1-","areaServed":["Peoria AZ","Glendale AZ","Sun City West AZ"],"openingHours":"Mo-Fr 07:00-17:00","aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"61"}}</script>
 </head><body>
