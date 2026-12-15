@@ -1,4 +1,6 @@
 
+/* Published build ships photos as base64 (images.js); swap in when present */
+if(window.__IMGS){document.querySelectorAll('img[src*="assets/"]').forEach(function(im){var m=im.getAttribute('src').match(/assets\/([a-z0-9-]+)\.jpg/);if(m&&window.__IMGS[m[1]])im.src=window.__IMGS[m[1]];});var fv=document.querySelector('link[rel="icon"]');if(fv&&window.__IMGS.logo)fv.href=window.__IMGS.logo;}
 document.querySelectorAll('.menu-btn').forEach(b=>b.addEventListener('click',()=>document.querySelector('.links').classList.toggle('open')));
 document.querySelectorAll('[data-year]').forEach(el=>el.textContent=new Date().getFullYear());
 
