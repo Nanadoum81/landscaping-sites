@@ -44,6 +44,54 @@ footer{padding:44px clamp(18px,4vw,56px) 110px;border-top:1px solid #211a1322;di
 .sticky{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:9}.sticky a{flex:1;text-align:center;padding:17px;background:#211a13;color:#f3ead9;text-decoration:none;font-weight:700}.sticky a:last-child{background:#a44a24;color:#fff}}
 @media(max-width:520px){.team,.reviews{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.marquee div{animation:none}}
+
+/* Option A wizard + dynamic footer 2026-12-15 */
+img{max-width:100%}
+.wz{--wz-accent:#a44a24;--wz-ink:#211a13;--wz-bg:#fffaf1;--wz-line:#d9c6a8;--wz-radius:20px;max-width:640px;margin:28px auto 0;background:var(--wz-bg);border:1px solid var(--wz-line);border-radius:var(--wz-radius);padding:22px;text-align:left;box-shadow:0 18px 44px rgba(0,0,0,.10);box-sizing:border-box}
+.wz *{box-sizing:border-box;min-width:0}
+.wz-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.wz-kicker{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--wz-accent);margin:0}
+.wz-stepcount{font-size:.82rem;opacity:.7;margin:0}
+.wz-bar{height:6px;background:var(--wz-line);border-radius:999px;margin:12px 0 18px;overflow:hidden}
+.wz-bar i{display:block;height:100%;width:33.333%;background:var(--wz-accent);border-radius:999px;transition:width .35s ease}
+.wz fieldset{border:0;margin:0;padding:0;display:none}
+.wz fieldset.is-active{display:block;animation:wzIn .3s ease}
+@keyframes wzIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.wz fieldset.is-active{animation:none}.wz-bar i{transition:none}}
+.wz legend{font-family:Fraunces,serif;font-size:1.45rem;line-height:1.15;padding:0;margin-bottom:6px;color:var(--wz-ink)}
+.wz-sub{margin:0 0 16px;font-size:.93rem;line-height:1.55;opacity:.78}
+.wz-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}
+.wz-opt{position:relative;display:block;cursor:pointer}
+.wz-opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.wz-opt span{text-transform:none;letter-spacing:0;display:flex;flex-direction:column;gap:2px;height:100%;padding:13px 14px;border:1.5px solid var(--wz-line);border-radius:calc(var(--wz-radius) - 8px);background:#fff;font-weight:600;font-size:.95rem;line-height:1.3;transition:border-color .15s,background .15s}
+.wz-opt small{font-weight:500;font-size:.8rem;opacity:.72;line-height:1.35}
+.wz-opt input:checked+span{border-color:var(--wz-accent);background:#f6ecdb;box-shadow:inset 0 0 0 1px var(--wz-accent)}
+.wz-opt input:focus-visible+span{outline:3px solid var(--wz-accent);outline-offset:2px}
+.wz-label{display:block;font-weight:700;font-size:.88rem;margin:18px 0 8px;color:var(--wz-ink)}
+.wz input[type=text],.wz input[type=tel],.wz textarea{width:100%;padding:13px 14px;border:1.5px solid var(--wz-line);border-radius:calc(var(--wz-radius) - 10px);background:#fff;font:inherit;text-align:left;color:var(--wz-ink)}
+.wz textarea{resize:vertical}
+.wz-summary{margin-top:18px;border:1px dashed var(--wz-accent);border-radius:calc(var(--wz-radius) - 8px);padding:14px 16px;background:#f6ecdb;font-size:.94rem;line-height:1.6}
+.wz-summary b{color:var(--wz-ink)}
+.wz-price{font-weight:800;color:var(--wz-accent)}
+.wz-err{color:#b3261e;font-weight:600;min-height:1.2em;margin:12px 0 0;font-size:.92rem}
+.wz-nav{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.wz-nav .btn{flex:1 1 auto;text-align:center}
+.wz-back{background:transparent!important;color:var(--wz-ink)!important;border:1.5px solid var(--wz-line)!important}
+.wz-honest{font-size:.83rem;line-height:1.55;opacity:.75;margin:12px 0 0;text-align:center}
+.wz-result{margin-top:16px;border:1px solid var(--wz-accent);border-radius:calc(var(--wz-radius) - 8px);padding:16px;background:#fff;line-height:1.65;font-size:.96rem}
+.wz-result .btn{margin-top:10px}
+.wz-foot{box-sizing:border-box}
+.wz-foot *{box-sizing:border-box;min-width:0}
+.wz-foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:26px;max-width:1120px;margin:0 auto;text-align:center}
+.wz-foot h3{font-family:Fraunces,serif;margin:0 0 8px;font-size:1.35rem}
+.wz-foot p{margin:0;line-height:1.65}
+.wz-agent-card{border:1px solid rgba(33,26,19,.22);border-radius:18px;padding:18px}
+.wz-agent-card button,.wz-agent-card a.wz-agent-link{display:inline-block;margin-top:10px;background:#a44a24;color:#fff!important;border:0;border-radius:999px;padding:11px 22px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.wz-social{display:flex;gap:12px;justify-content:center;margin-top:12px}
+.wz-social a{display:inline-flex;width:42px;height:42px;border-radius:50%;border:1.5px solid currentColor;align-items:center;justify-content:center}
+.wz-social svg{width:19px;height:19px;fill:currentColor}
+.wz-foot-base{max-width:1120px;margin:30px auto 0;padding-top:18px;border-top:1px solid rgba(33,26,19,.22);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.86rem;opacity:.9}
+@media(max-width:480px){.wz{padding:18px 16px}.wz-opts{grid-template-columns:1fr 1fr}.wz legend{font-size:1.28rem}}
 </style><style>/*photo-fit-content-2026-12-15*/html,body{overflow-x:clip}img{max-width:100%}
 .arch img{height:540px;object-position:center 18%}
 .card img{height:340px;object-position:center 20%}
@@ -84,7 +132,7 @@ footer{padding:44px clamp(18px,4vw,56px) 110px;border-top:1px solid #211a1322;di
 </div></div></section>
 
 <section><div class="split">
-<div class="agent"><p class="eyebrow">Meet Veda</p><h3>Our AI receptionist</h3>
+<div class="agent" id="agent-panel"><p class="eyebrow">Meet Veda</p><h3>Our AI receptionist</h3>
 <p>Veda is E'Clips' AI receptionist, here to answer the everyday questions. This is a preview panel — tap a question to see how she answers. For booking today, call us or book on Vagaro.</p>
 <div class="chips"><button class="chip" data-a="We're open Monday to Friday, 9 AM to 6 PM, and Saturday 9 AM to 2 PM. We're closed Sundays.">What are your hours?</button>
 <button class="chip" data-a="You'll find us at 7171 E Cave Creek Rd #2e in Carefree, Arizona.">Where are you?</button>
@@ -95,22 +143,106 @@ footer{padding:44px clamp(18px,4vw,56px) 110px;border-top:1px solid #211a1322;di
 <div id="visit"><p class="eyebrow">Visit us</p><h2>Book your<br><i>chair.</i></h2>
 <p>7171 E Cave Creek Rd #2e, Carefree, AZ 85377<br><a href="https://www.google.com/maps/search/?api=1&query=E%27Clips+Salon+7171+E+Cave+Creek+Rd+Carefree+AZ+85377" target="_blank" rel="noopener">Get directions</a></p>
 <div class="hours"><span>Monday–Friday</span><b>9 AM – 6 PM</b><span>Saturday</span><b>9 AM – 2 PM</b><span>Sunday</span><b>Closed</b></div>
-<form id="req" novalidate style="margin-top:34px">
-<div><label for="name">Your name</label><input id="name" required autocomplete="name"></div>
-<div><label for="phone">Phone</label><input id="phone" required inputmode="tel" autocomplete="tel" placeholder="(602) 555-0100"></div>
-<div><label for="svc">Service</label><select id="svc" required><option value="">Choose a service…</option><option>Haircut</option><option>Color</option><option>Highlights</option><option>Extensions</option><option>Smoothing / perm / hydration</option></select></div>
-<div><label for="note">Preferred day &amp; time</label><textarea id="note" rows="2"></textarea></div>
-<p class="err" id="err" role="alert"></p>
-<button class="btn" type="submit">Request appointment</button>
+<form class="wz" id="req" data-wizard novalidate>
+<div class="wz-head"><p class="wz-kicker">Book your chair · 3 quick steps</p><p class="wz-stepcount" aria-live="polite"></p></div>
+<div class="wz-bar" aria-hidden="true"><i></i></div>
+<fieldset data-step="1" data-title="Service"><legend>What are we doing?</legend><p class="wz-sub">Goldwell color, serious experience, small staff. The salon confirms timing and pricing when you book.</p><div class="wz-opts"><label class="wz-opt"><input type="radio" name="svc" value="Haircut"><span>Haircut</span></label><label class="wz-opt"><input type="radio" name="svc" value="Color"><span>Color</span></label><label class="wz-opt"><input type="radio" name="svc" value="Highlights"><span>Highlights</span></label><label class="wz-opt"><input type="radio" name="svc" value="Extensions"><span>Extensions</span></label><label class="wz-opt"><input type="radio" name="svc" value="Smoothing / perm / hydration"><span>Smoothing / perm / hydration</span></label></div></fieldset>
+<fieldset data-step="2" data-title="Timing"><legend>When suits you?</legend><p class="wz-sub">Open Monday–Friday 9 AM–6 PM and Saturday 9 AM–2 PM. Preferences only — Vagaro shows live availability.</p><div class="wz-opts"><label class="wz-opt"><input type="radio" name="timing" value="Mon–Fri morning"><span>Mon–Fri morning</span></label><label class="wz-opt"><input type="radio" name="timing" value="Mon–Fri afternoon"><span>Mon–Fri afternoon</span></label><label class="wz-opt"><input type="radio" name="timing" value="Saturday morning"><span>Saturday morning</span></label><label class="wz-opt"><input type="radio" name="timing" value="First available"><span>First available</span></label></div><span class="wz-label">Stylist preference</span><div class="wz-opts"><label class="wz-opt"><input type="radio" name="pref" value="Erica"><span>Erica</span></label><label class="wz-opt"><input type="radio" name="pref" value="Cindy"><span>Cindy</span></label><label class="wz-opt"><input type="radio" name="pref" value="Lisa"><span>Lisa</span></label><label class="wz-opt"><input type="radio" name="pref" value="No preference"><span>No preference</span></label></div><label class="wz-label" for="wz-note">Hair notes (optional)</label><textarea id="wz-note" name="note" rows="2" placeholder="Current length, color history, the look you&#x27;re after…"></textarea></fieldset>
+<fieldset data-step="3" data-title="Contact"><legend>Who's the chair for?</legend><p class="wz-sub">Your summary builds as you go — finish on Vagaro or by phone.</p>
+<label class="wz-label" for="wz-name">Your name *</label><input type="text" id="wz-name" name="name" required autocomplete="name" placeholder="Your name">
+<label class="wz-label" for="wz-phone">Mobile phone *</label><input type="tel" id="wz-phone" name="phone" required autocomplete="tel" inputmode="tel" placeholder="(602) 555-0100">
+<div class="wz-summary" aria-live="polite"></div></fieldset>
+<p class="wz-err" role="alert"></p>
+<div class="wz-nav"><button type="button" class="btn wz-back">Back</button><button type="button" class="btn wz-next">Continue</button></div>
+<p class="wz-honest">Online requests aren't connected yet — nothing is sent from this page. Book on Vagaro or call (602) 471-0227.</p>
+<div class="wz-result" hidden role="status"></div>
 </form></div>
 </div></section>
 </main>
-<!-- photo-fit-content-2026-12-15 --><section style="max-width:1120px;margin:0 auto;padding:72px 22px;box-sizing:border-box;text-align:center"><p style="letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;font-weight:700;opacity:.65;margin:0 0 12px">Planning your appointment</p><h2 style="font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.15;margin:0 auto 34px;max-width:760px">Small staff. Serious experience.</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px"><div style="background:rgba(120,120,120,.09);border:1px solid rgba(120,120,120,.22);border-radius:20px;padding:26px 22px;text-align:center"><h3 style="margin:0 0 10px;font-size:1.25rem">Goldwell color</h3><p style="margin:0;line-height:1.65;opacity:.85">E’Clips uses Goldwell color — oil-based and ammonia-free, fade resistant, and the most natural looking color they know.</p></div><div style="background:rgba(120,120,120,.09);border:1px solid rgba(120,120,120,.22);border-radius:20px;padding:26px 22px;text-align:center"><h3 style="margin:0 0 10px;font-size:1.25rem">The stylists</h3><p style="margin:0;line-height:1.65;opacity:.85">Owner Erica Meshinsky, a stylist of forty years; Cindy Semilia for color, extensions and smoothing; Lisa Mayhew; and Kerri Long at the front.</p></div><div style="background:rgba(120,120,120,.09);border:1px solid rgba(120,120,120,.22);border-radius:20px;padding:26px 22px;text-align:center"><h3 style="margin:0 0 10px;font-size:1.25rem">Hours &amp; booking</h3><p style="margin:0;line-height:1.65;opacity:.85">Monday–Friday 9 AM–6 PM · Saturday 9 AM–2 PM · Sunday closed. Book on Vagaro or call (602) 471-0227.</p></div></div><p style="text-align:center;margin:28px 0 0;line-height:1.6">7171 E Cave Creek Rd #2e, Carefree, AZ 85377.</p></section><footer><div class="logo">E<em>'</em>Clips Salon</div><div>7171 E Cave Creek Rd #2e, Carefree, AZ 85377 · <a href="tel:+16024710227">(602) 471-0227</a></div></footer>
+<!-- photo-fit-content-2026-12-15 --><section style="max-width:1120px;margin:0 auto;padding:72px 22px;box-sizing:border-box;text-align:center"><p style="letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;font-weight:700;opacity:.65;margin:0 0 12px">Planning your appointment</p><h2 style="font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.15;margin:0 auto 34px;max-width:760px">Small staff. Serious experience.</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px"><div style="background:rgba(120,120,120,.09);border:1px solid rgba(120,120,120,.22);border-radius:20px;padding:26px 22px;text-align:center"><h3 style="margin:0 0 10px;font-size:1.25rem">Goldwell color</h3><p style="margin:0;line-height:1.65;opacity:.85">E’Clips uses Goldwell color — oil-based and ammonia-free, fade resistant, and the most natural looking color they know.</p></div><div style="background:rgba(120,120,120,.09);border:1px solid rgba(120,120,120,.22);border-radius:20px;padding:26px 22px;text-align:center"><h3 style="margin:0 0 10px;font-size:1.25rem">The stylists</h3><p style="margin:0;line-height:1.65;opacity:.85">Owner Erica Meshinsky, a stylist of forty years; Cindy Semilia for color, extensions and smoothing; Lisa Mayhew; and Kerri Long at the front.</p></div><div style="background:rgba(120,120,120,.09);border:1px solid rgba(120,120,120,.22);border-radius:20px;padding:26px 22px;text-align:center"><h3 style="margin:0 0 10px;font-size:1.25rem">Hours &amp; booking</h3><p style="margin:0;line-height:1.65;opacity:.85">Monday–Friday 9 AM–6 PM · Saturday 9 AM–2 PM · Sunday closed. Book on Vagaro or call (602) 471-0227.</p></div></div><p style="text-align:center;margin:28px 0 0;line-height:1.6">7171 E Cave Creek Rd #2e, Carefree, AZ 85377.</p></section><footer class=" wz-foot"><div class="wz-foot-grid">
+<div><h3>E<em>'</em>Clips Salon</h3><p>7171 E Cave Creek Rd #2e, Carefree, AZ 85377<br><a href="tel:+16024710227">(602) 471-0227</a></p></div>
+<div><h3>Hours</h3><p>Monday–Friday · 9 AM–6 PM<br>Saturday · 9 AM–2 PM · Sunday closed</p><p style="margin-top:10px"><a href="https://www.google.com/maps/search/?api=1&amp;query=E%27Clips+Salon+7171+E+Cave+Creek+Rd+Carefree+AZ+85377" target="_blank" rel="noopener">Get directions</a> · <a href="https://www.vagaro.com/eclips/about" target="_blank" rel="noopener">Book on Vagaro</a></p></div>
+<div class="wz-agent-card"><h3>Meet Veda</h3><p>Veda is our AI receptionist — tap a question in her panel to see how she answers about hours, color, and booking.</p><a class="wz-agent-link" href="#agent-panel">Meet Veda</a></div>
+</div><div class="wz-foot-base"><span>© <span data-year></span> E'Clips Salon</span><a href="#visit">Book your chair</a><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Back to top</a></div></footer>
 <div class="sticky"><a href="tel:+16024710227">Call</a><a href="https://www.vagaro.com/eclips/about" target="_blank" rel="noopener">Book on Vagaro</a></div>
 <script>
 document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>document.getElementById('answer').textContent=c.dataset.a);
-document.getElementById('req').addEventListener('submit',e=>{e.preventDefault();
-const n=document.getElementById('name').value.trim(),p=document.getElementById('phone').value.replace(/\D/g,''),s=document.getElementById('svc').value,err=document.getElementById('err');
-if(!n||p.length<10||!s){err.textContent='Please add your name, a 10-digit phone number, and a service.';return}
-err.innerHTML='Online requests aren\u2019t connected yet, so nothing was sent. Please <a href="tel:+16024710227">call (602) 471-0227</a> or <a href="https://www.vagaro.com/eclips/about" target="_blank" rel="noopener">book on Vagaro</a> — we\u2019ll take it from there.';});
-</script></body></html>
+
+</script>
+<script>
+/* Option A wizard 2026-12-15 */
+(function(){
+ var CFG={"action": "vagaro", "serviceName": "svc", "serviceNoun": "service", "finalLabel": "Finish \u2014 book on Vagaro or call", "phoneHref": "+16024710227", "phoneDisplay": "(602) 471-0227", "vagaro": "https://www.vagaro.com/eclips/about"};
+ document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new Date().getFullYear()});
+ var openBtn=document.querySelector('[data-agent-open]');
+ if(openBtn)openBtn.addEventListener('click',function(){
+   var t=document.getElementById('agentBtn')||document.querySelector('.agent-pill');
+   if(t){t.click();t.scrollIntoView({behavior:'smooth',block:'center'})}
+ });
+ var form=document.querySelector('form[data-wizard]');if(!form)return;
+ var steps=[].slice.call(form.querySelectorAll('fieldset[data-step]')),cur=0;
+ var bar=form.querySelector('.wz-bar i'),count=form.querySelector('.wz-stepcount'),
+     err=form.querySelector('.wz-err'),back=form.querySelector('.wz-back'),
+     next=form.querySelector('.wz-next'),summary=form.querySelector('.wz-summary'),
+     result=form.querySelector('.wz-result');
+ function esc(s){return s.replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ function val(n){var c=form.querySelector('[name="'+n+'"]:checked');if(c)return c.value.trim();var e=form.querySelector('[name="'+n+'"]');if(!e||e.type==='radio'||e.type==='checkbox')return'';return e.value.trim()}
+ function priceLine(){
+   if(!CFG.prices)return'';
+   var s=val(CFG.serviceName),p=CFG.prices[s];
+   if(p)return '<div class="wz-price">'+esc(p)+' — published new-client intro price</div>';
+   if(s)return '<div>No published price for this option — the studio confirms pricing.</div>';
+   return '<div class="wz-price">Published intro range: '+CFG.range+'</div><div>'+CFG.rangeDetail+'</div>';
+ }
+ function renderSummary(){
+   var s=val(CFG.serviceName),t=val('timing'),x=val('pref'),n=val('name');
+   summary.innerHTML='<b>Your request so far</b><div>'+(s?esc(s):'Choose a '+CFG.serviceNoun+' to start')+(t?' · '+esc(t):'')+(x?' · '+esc(x):'')+(n?' · '+esc(n):'')+'</div>'+priceLine();
+ }
+ function show(i){
+   cur=i;steps.forEach(function(st,j){st.classList.toggle('is-active',j===i)});
+   bar.style.width=((i+1)/steps.length*100)+'%';
+   count.textContent='Step '+(i+1)+' of '+steps.length+' — '+steps[i].dataset.title;
+   back.style.visibility=i===0?'hidden':'visible';
+   next.textContent=i===steps.length-1?CFG.finalLabel:'Continue';
+   err.textContent='';renderSummary();
+ }
+ function validStep(){
+   if(cur===0&&!val(CFG.serviceName)){err.textContent='Please choose a '+CFG.serviceNoun+' to continue.';return false}
+   if(cur===1&&!val('timing')){err.textContent='Please pick a preferred time — “first available” works too.';return false}
+   if(cur===2){
+     if(!val('name')){err.textContent='Please add your name.';return false}
+     if(val('phone').replace(/\D/g,'').length<10){err.textContent='Please add a 10-digit phone number so the team can reach you.';return false}
+   }
+   return true;
+ }
+ back.addEventListener('click',function(){if(cur>0)show(cur-1)});
+ next.addEventListener('click',function(){
+   if(!validStep())return;
+   if(cur<steps.length-1){show(cur+1);return}
+   finish();
+ });
+ form.addEventListener('submit',function(e){e.preventDefault();if(validStep()&&cur===steps.length-1)finish()});
+ form.addEventListener('change',renderSummary);form.addEventListener('input',renderSummary);
+ function finish(){
+   var s=val(CFG.serviceName),t=val('timing'),x=val('pref'),note=val('note'),
+       n=val('name'),p=val('phone');
+   var detail=[s,t,x,note].filter(Boolean).join(' · ');
+   var priceTxt=(CFG.prices&&CFG.prices[s])?' Published intro price: '+CFG.prices[s]+'.':'';
+   result.hidden=false;
+   if(CFG.action==='sms'){
+     var msg=encodeURIComponent(CFG.msgLead+" I'm "+n+". I'd like to book: "+detail+". My number is "+p+".");
+     result.innerHTML='<strong>Ready, '+esc(n)+' — nothing has been sent yet.</strong><br>'+esc(detail)+'<br><a class="btn" href="sms:'+CFG.phoneHref+'?&body='+msg+'">Tap to text this request to the shop</a> <a class="btn ghost" href="tel:'+CFG.phoneHref+'">Call '+CFG.phoneDisplay+'</a>';
+   }else if(CFG.action==='mailto'){
+     var body=encodeURIComponent("Hi, this is "+n+". I would like to order: "+detail+". My phone: "+p+".");
+     result.innerHTML='<strong>Ready, '+esc(n)+' — nothing was sent from this page.</strong><br>'+esc(detail)+'<br><a class="btn" href="mailto:'+CFG.email+'?subject=Order%20request&body='+body+'">Email your order instead</a> <a class="btn ghost" href="tel:'+CFG.phoneHref+'">Call '+CFG.phoneDisplay+'</a>';
+   }else if(CFG.action==='vagaro'){
+     result.innerHTML='<strong>Almost there, '+esc(n)+' — online requests aren’t connected yet, so nothing was sent.</strong><br>'+esc(detail)+'<br><a class="btn" href="'+CFG.vagaro+'" target="_blank" rel="noopener">Book on Vagaro</a> <a class="btn ghost" href="tel:'+CFG.phoneHref+'">Call '+CFG.phoneDisplay+'</a>';
+   }else{
+     result.innerHTML='<strong>Almost there, '+esc(n)+' — this preview form is not connected yet, so nothing was sent.</strong><br>'+esc(detail)+esc(priceTxt)+'<br><a class="btn" href="tel:'+CFG.phoneHref+'">Call '+CFG.phoneDisplay+' to confirm</a>';
+   }
+   result.scrollIntoView({behavior:'smooth',block:'center'});
+ }
+ show(0);
+})();
+</script>
+</body></html>

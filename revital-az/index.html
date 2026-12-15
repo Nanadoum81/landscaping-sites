@@ -4,6 +4,54 @@
 <style>
 *{box-sizing:border-box}:root{--cream:#faf5ee;--sand:#f0e4d6;--clay:#a96a4b;--ink:#3d2c24;--mut:#7a6558}body{margin:0;font-family:Jost,sans-serif;color:var(--ink);background:var(--cream);text-align:center;line-height:1.65}a{color:inherit}h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.05;margin:0}h1{font-size:clamp(3rem,7vw,6.2rem)}h2{font-size:clamp(2.4rem,5vw,4rem)}.wrap{max-width:1180px;margin:auto;padding:0 24px}header{display:flex;justify-content:space-between;align-items:center;padding:22px 4vw;gap:16px}.logo{font-family:"Cormorant Garamond",serif;font-size:1.7rem;letter-spacing:.04em;text-align:left}.logo small{display:block;font-family:Jost;font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color:var(--clay)}nav{display:flex;gap:28px;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase}nav a{text-decoration:none}.btn{display:inline-block;background:var(--clay);color:#fff;padding:15px 34px;border-radius:999px;text-decoration:none;letter-spacing:.12em;text-transform:uppercase;font-size:.82rem;border:1px solid var(--clay);cursor:pointer}.btn.ghost{background:transparent;color:var(--ink);border-color:#c9ab94}.hero{padding:48px 24px 80px;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;text-align:center}.eyebrow{letter-spacing:.34em;text-transform:uppercase;color:var(--clay);font-size:.75rem}.hero p{color:var(--mut);max-width:540px;margin:24px auto;font-size:1.08rem}.hero img{width:100%;max-width:500px;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:999px 999px 24px 24px;box-shadow:0 30px 70px rgba(90,55,35,.22)}.caption{font-size:.82rem;color:var(--mut);margin-top:14px}section{padding:84px 0}.sand{background:var(--sand)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}.card{background:#fffaf4;border:1px solid #e4d2bf;border-radius:26px;padding:36px 28px}.card h3{font-size:1.9rem}.card p{color:var(--mut)}.num{color:var(--clay);letter-spacing:.3em;font-size:.75rem}.journey{display:flex;justify-content:center;gap:0;margin-top:48px;flex-wrap:wrap}.step{width:190px;height:190px;border:1px solid #c9ab94;border-radius:50%;display:flex;flex-direction:column;justify-content:center;padding:24px;margin:-8px;background:rgba(255,250,244,.75)}.step b{font-family:"Cormorant Garamond",serif;font-size:1.45rem}.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}blockquote{margin:0;background:#fff;border-radius:26px;padding:34px;font-family:"Cormorant Garamond",serif;font-size:1.45rem;line-height:1.35}blockquote footer{font-family:Jost;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--clay);margin-top:18px}details{max-width:760px;margin:14px auto;background:#fffaf4;border:1px solid #e4d2bf;border-radius:18px;padding:20px 26px;text-align:center}summary{cursor:pointer;font-weight:500}form{max-width:620px;margin:38px auto 0;display:grid;gap:14px}input,select,textarea{width:100%;padding:16px 18px;border:1px solid #d8c2ab;border-radius:14px;font:inherit;background:#fff;text-align:center}.form-state{background:#fff;border:1px solid var(--clay);border-radius:16px;padding:20px}footer.site{padding:56px 24px 110px;background:var(--ink);color:#f3e7da}.agent-pill{position:fixed;right:20px;bottom:20px;z-index:9;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:14px 22px;font:inherit;cursor:pointer;box-shadow:0 16px 40px rgba(0,0,0,.25)}.agent-panel{position:fixed;right:20px;bottom:84px;z-index:9;width:min(340px,calc(100vw - 40px));background:#fff;border-radius:24px;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.25)}.agent-panel h3{font-size:1.8rem}.agent-close{float:right;border:0;background:none;font-size:1.3rem;cursor:pointer}.sticky{display:none}
 @media(max-width:820px){nav{display:none}.hero,.grid,.reviews{grid-template-columns:1fr}.hero{padding-top:24px}section{padding:60px 0}.sticky{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:8;gap:10px}.sticky a{flex:1;text-align:center;background:var(--clay);color:#fff;padding:14px;border-radius:999px;text-decoration:none}.sticky a:last-child{background:var(--ink)}.agent-pill{bottom:76px}.agent-panel{bottom:140px}}
+
+/* Option A wizard + dynamic footer 2026-12-15 */
+img{max-width:100%}
+.wz{--wz-accent:#a96a4b;--wz-ink:#3d2c24;--wz-bg:#fffdf9;--wz-line:#d8c2ab;--wz-radius:28px;max-width:640px;margin:28px auto 0;background:var(--wz-bg);border:1px solid var(--wz-line);border-radius:var(--wz-radius);padding:22px;text-align:left;box-shadow:0 18px 44px rgba(0,0,0,.10);box-sizing:border-box}
+.wz *{box-sizing:border-box;min-width:0}
+.wz-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.wz-kicker{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--wz-accent);margin:0}
+.wz-stepcount{font-size:.82rem;opacity:.7;margin:0}
+.wz-bar{height:6px;background:var(--wz-line);border-radius:999px;margin:12px 0 18px;overflow:hidden}
+.wz-bar i{display:block;height:100%;width:33.333%;background:var(--wz-accent);border-radius:999px;transition:width .35s ease}
+.wz fieldset{border:0;margin:0;padding:0;display:none}
+.wz fieldset.is-active{display:block;animation:wzIn .3s ease}
+@keyframes wzIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.wz fieldset.is-active{animation:none}.wz-bar i{transition:none}}
+.wz legend{font-family:'Cormorant Garamond',serif;font-size:1.45rem;line-height:1.15;padding:0;margin-bottom:6px;color:var(--wz-ink)}
+.wz-sub{margin:0 0 16px;font-size:.93rem;line-height:1.55;opacity:.78}
+.wz-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}
+.wz-opt{position:relative;display:block;cursor:pointer}
+.wz-opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.wz-opt span{text-transform:none;letter-spacing:0;display:flex;flex-direction:column;gap:2px;height:100%;padding:13px 14px;border:1.5px solid var(--wz-line);border-radius:calc(var(--wz-radius) - 8px);background:#fff;font-weight:600;font-size:.95rem;line-height:1.3;transition:border-color .15s,background .15s}
+.wz-opt small{font-weight:500;font-size:.8rem;opacity:.72;line-height:1.35}
+.wz-opt input:checked+span{border-color:var(--wz-accent);background:#faf3ea;box-shadow:inset 0 0 0 1px var(--wz-accent)}
+.wz-opt input:focus-visible+span{outline:3px solid var(--wz-accent);outline-offset:2px}
+.wz-label{display:block;font-weight:700;font-size:.88rem;margin:18px 0 8px;color:var(--wz-ink)}
+.wz input[type=text],.wz input[type=tel],.wz textarea{width:100%;padding:13px 14px;border:1.5px solid var(--wz-line);border-radius:calc(var(--wz-radius) - 10px);background:#fff;font:inherit;text-align:left;color:var(--wz-ink)}
+.wz textarea{resize:vertical}
+.wz-summary{margin-top:18px;border:1px dashed var(--wz-accent);border-radius:calc(var(--wz-radius) - 8px);padding:14px 16px;background:#faf3ea;font-size:.94rem;line-height:1.6}
+.wz-summary b{color:var(--wz-ink)}
+.wz-price{font-weight:800;color:var(--wz-accent)}
+.wz-err{color:#b3261e;font-weight:600;min-height:1.2em;margin:12px 0 0;font-size:.92rem}
+.wz-nav{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.wz-nav .btn{flex:1 1 auto;text-align:center}
+.wz-back{background:transparent!important;color:var(--wz-ink)!important;border:1.5px solid var(--wz-line)!important}
+.wz-honest{font-size:.83rem;line-height:1.55;opacity:.75;margin:12px 0 0;text-align:center}
+.wz-result{margin-top:16px;border:1px solid var(--wz-accent);border-radius:calc(var(--wz-radius) - 8px);padding:16px;background:#fff;line-height:1.65;font-size:.96rem}
+.wz-result .btn{margin-top:10px}
+.wz-foot{box-sizing:border-box}
+.wz-foot *{box-sizing:border-box;min-width:0}
+.wz-foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:26px;max-width:1120px;margin:0 auto;text-align:center}
+.wz-foot h3{font-family:'Cormorant Garamond',serif;margin:0 0 8px;font-size:1.35rem}
+.wz-foot p{margin:0;line-height:1.65}
+.wz-agent-card{border:1px solid rgba(243,231,218,.35);border-radius:18px;padding:18px}
+.wz-agent-card button,.wz-agent-card a.wz-agent-link{display:inline-block;margin-top:10px;background:#a96a4b;color:#fff!important;border:0;border-radius:999px;padding:11px 22px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.wz-social{display:flex;gap:12px;justify-content:center;margin-top:12px}
+.wz-social a{display:inline-flex;width:42px;height:42px;border-radius:50%;border:1.5px solid currentColor;align-items:center;justify-content:center}
+.wz-social svg{width:19px;height:19px;fill:currentColor}
+.wz-foot-base{max-width:1120px;margin:30px auto 0;padding-top:18px;border-top:1px solid rgba(243,231,218,.35);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.86rem;opacity:.9}
+@media(max-width:480px){.wz{padding:18px 16px}.wz-opts{grid-template-columns:1fr 1fr}.wz legend{font-size:1.28rem}}
 </style><style>/*photo-fit-content-2026-12-15*/html,body{overflow-x:clip}img{max-width:100%}
 .hero img{max-width:480px;aspect-ratio:1/1.04;object-position:center 12%}
 </style></head><body>
@@ -36,18 +84,110 @@
 <details><summary>Who performs my treatment?</summary><p>All services are performed by experienced Arizona-licensed health-care professionals.</p></details></div></section>
 
 <section class="sand" id="book"><div class="wrap"><p class="eyebrow">Request an appointment</p><h2>Start with a free consultation</h2>
-<form data-demo novalidate><input name="name" required placeholder="Your name" autocomplete="name"><input name="phone" required type="tel" pattern="[0-9 +\-]{7,}" placeholder="Phone number" autocomplete="tel">
-<select name="service" required><option value="">What are you interested in?</option><option>Skin rejuvenation</option><option>Botox &amp; fillers</option><option>Laser hair removal</option><option>Body contouring</option><option>Hair restoration</option><option>IV vitamin therapy</option><option>Not sure yet</option></select>
-<input name="time" placeholder="Preferred day &amp; time"><button class="btn" type="submit">Request appointment</button><div class="form-state" hidden role="status"></div></form>
+<form class="wz" id="wzForm" data-wizard novalidate>
+<div class="wz-head"><p class="wz-kicker">Free consultation · 3 quick steps</p><p class="wz-stepcount" aria-live="polite"></p></div>
+<div class="wz-bar" aria-hidden="true"><i></i></div>
+<fieldset data-step="1" data-title="Treatment"><legend>What are you interested in?</legend><p class="wz-sub">Start with a free consultation — the team tailors the plan and confirms pricing with you directly.</p><div class="wz-opts"><label class="wz-opt"><input type="radio" name="service" value="Skin rejuvenation"><span>Skin rejuvenation</span></label><label class="wz-opt"><input type="radio" name="service" value="Botox &amp; fillers"><span>Botox &amp; fillers</span></label><label class="wz-opt"><input type="radio" name="service" value="Laser hair removal"><span>Laser hair removal</span></label><label class="wz-opt"><input type="radio" name="service" value="Body contouring"><span>Body contouring</span></label><label class="wz-opt"><input type="radio" name="service" value="Hair restoration"><span>Hair restoration</span></label><label class="wz-opt"><input type="radio" name="service" value="IV vitamin therapy"><span>IV vitamin therapy</span></label><label class="wz-opt"><input type="radio" name="service" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset>
+<fieldset data-step="2" data-title="Timing"><legend>When works for you?</legend><p class="wz-sub">Open Monday–Friday 9 AM–4 PM, Saturday by appointment only. Preferences only — the team confirms your time.</p><div class="wz-opts"><label class="wz-opt"><input type="radio" name="timing" value="Mon–Fri morning"><span>Mon–Fri morning</span></label><label class="wz-opt"><input type="radio" name="timing" value="Mon–Fri afternoon"><span>Mon–Fri afternoon</span></label><label class="wz-opt"><input type="radio" name="timing" value="Saturday by appointment"><span>Saturday by appointment</span></label><label class="wz-opt"><input type="radio" name="timing" value="First available"><span>First available</span></label></div><span class="wz-label">Is this your first visit?</span><div class="wz-opts"><label class="wz-opt"><input type="radio" name="pref" value="First visit"><span>First visit</span></label><label class="wz-opt"><input type="radio" name="pref" value="Returning client"><span>Returning client</span></label></div><label class="wz-label" for="wz-note">Anything you'd like us to know? (optional)</label><textarea id="wz-note" name="note" rows="2" placeholder="Goals, questions, or a preferred provider"></textarea></fieldset>
+<fieldset data-step="3" data-title="Contact"><legend>How do we reach you?</legend><p class="wz-sub">Your summary builds as you go. The final step gives you the call link to confirm.</p>
+<label class="wz-label" for="wz-name">Your name *</label><input type="text" id="wz-name" name="name" required autocomplete="name" placeholder="Your name">
+<label class="wz-label" for="wz-phone">Mobile phone *</label><input type="tel" id="wz-phone" name="phone" required autocomplete="tel" inputmode="tel" placeholder="(480) 555-0100">
+<div class="wz-summary" aria-live="polite"></div></fieldset>
+<p class="wz-err" role="alert"></p>
+<div class="wz-nav"><button type="button" class="btn wz-back">Back</button><button type="button" class="btn wz-next">Continue</button></div>
+<p class="wz-honest">This preview form is not connected yet — nothing is sent from this page. Call (480) 877-0541 to confirm your consultation.</p>
+<div class="wz-result" hidden role="status"></div>
+</form>
 <p class="caption">Prefer to talk? <a href="tel:+14808770541">Call (480) 877-0541</a></p></div></section></main>
 
-<footer class="site" id="visit"><h2>Revital-AZ</h2><p>7439 E. Elbow Bend Rd, Carefree, AZ 85377<br><a href="tel:+14808770541">(480) 877-0541</a></p><p>Mon–Fri 9 AM–4 PM · Sat by appointment only · Sun closed</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Revital-AZ+Medical+Spa+7439+E+Elbow+Bend+Rd+Carefree+AZ">Get directions</a></p></footer>
+<footer class="site wz-foot" id="visit"><div class="wz-foot-grid">
+<div><h3>Revital-AZ</h3><p>7439 E. Elbow Bend Rd, Carefree, AZ 85377<br><a href="tel:+14808770541">(480) 877-0541</a></p></div>
+<div><h3>Hours</h3><p>Mon–Fri 9 AM–4 PM<br>Sat by appointment only · Sun closed</p><p style="margin-top:10px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Revital-AZ+Medical+Spa+7439+E+Elbow+Bend+Rd+Carefree+AZ" target="_blank" rel="noopener">Get directions</a> · <a href="#book">Free consultation</a></p></div>
+<div class="wz-agent-card"><h3>Meet Sienna</h3><p>Sienna is our AI receptionist — she points you to the right next step for a free consultation.</p><button type="button" data-agent-open>Meet Sienna</button></div>
+</div><div class="wz-foot-base"><span>© <span data-year></span> Revital-AZ</span><a href="#book">Free consultation</a><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Back to top</a></div></footer>
 <button class="agent-pill" aria-expanded="false">✦ Meet Sienna, our AI receptionist</button>
 <div class="agent-panel" hidden><button class="agent-close" aria-label="Close">×</button><h3>Hi, I'm Sienna</h3><p>I'm Revital-AZ's AI receptionist. I can point you to the right next step — for a free consultation, call us or send a request and the team will confirm.</p><a class="btn" href="tel:+14808770541">Call (480) 877-0541</a><p><a href="#book">Request an appointment →</a></p></div>
 <div class="sticky"><a href="tel:+14808770541">Call now</a><a href="#book">Free consultation</a></div>
 <script>
-document.querySelectorAll('form[data-demo]').forEach(f=>{f.addEventListener('submit',e=>{e.preventDefault();if(!f.checkValidity()){f.reportValidity();return}const n=f.querySelector('[name=name]').value.trim();const out=f.querySelector('.form-state');out.hidden=false;out.innerHTML='<strong>Almost there, '+n.replace(/[<>&]/g,'')+'.</strong> This preview form is not connected yet, so nothing was sent. Tap Call and we will take it from there.';out.scrollIntoView({behavior:'smooth',block:'center'})})});
+
 const pill=document.querySelector('.agent-pill'),panel=document.querySelector('.agent-panel');
 pill.addEventListener('click',()=>{const open=panel.hidden;panel.hidden=!open;pill.setAttribute('aria-expanded',open)});
 document.querySelector('.agent-close').addEventListener('click',()=>{panel.hidden=true;pill.setAttribute('aria-expanded','false')});
-</script></body></html>
+</script>
+<script>
+/* Option A wizard 2026-12-15 */
+(function(){
+ var CFG={"action": "call", "serviceName": "service", "serviceNoun": "treatment", "finalLabel": "Finish \u2014 call to confirm", "phoneHref": "+14808770541", "phoneDisplay": "(480) 877-0541"};
+ document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new Date().getFullYear()});
+ var openBtn=document.querySelector('[data-agent-open]');
+ if(openBtn)openBtn.addEventListener('click',function(){
+   var t=document.getElementById('agentBtn')||document.querySelector('.agent-pill');
+   if(t){t.click();t.scrollIntoView({behavior:'smooth',block:'center'})}
+ });
+ var form=document.querySelector('form[data-wizard]');if(!form)return;
+ var steps=[].slice.call(form.querySelectorAll('fieldset[data-step]')),cur=0;
+ var bar=form.querySelector('.wz-bar i'),count=form.querySelector('.wz-stepcount'),
+     err=form.querySelector('.wz-err'),back=form.querySelector('.wz-back'),
+     next=form.querySelector('.wz-next'),summary=form.querySelector('.wz-summary'),
+     result=form.querySelector('.wz-result');
+ function esc(s){return s.replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ function val(n){var c=form.querySelector('[name="'+n+'"]:checked');if(c)return c.value.trim();var e=form.querySelector('[name="'+n+'"]');if(!e||e.type==='radio'||e.type==='checkbox')return'';return e.value.trim()}
+ function priceLine(){
+   if(!CFG.prices)return'';
+   var s=val(CFG.serviceName),p=CFG.prices[s];
+   if(p)return '<div class="wz-price">'+esc(p)+' — published new-client intro price</div>';
+   if(s)return '<div>No published price for this option — the studio confirms pricing.</div>';
+   return '<div class="wz-price">Published intro range: '+CFG.range+'</div><div>'+CFG.rangeDetail+'</div>';
+ }
+ function renderSummary(){
+   var s=val(CFG.serviceName),t=val('timing'),x=val('pref'),n=val('name');
+   summary.innerHTML='<b>Your request so far</b><div>'+(s?esc(s):'Choose a '+CFG.serviceNoun+' to start')+(t?' · '+esc(t):'')+(x?' · '+esc(x):'')+(n?' · '+esc(n):'')+'</div>'+priceLine();
+ }
+ function show(i){
+   cur=i;steps.forEach(function(st,j){st.classList.toggle('is-active',j===i)});
+   bar.style.width=((i+1)/steps.length*100)+'%';
+   count.textContent='Step '+(i+1)+' of '+steps.length+' — '+steps[i].dataset.title;
+   back.style.visibility=i===0?'hidden':'visible';
+   next.textContent=i===steps.length-1?CFG.finalLabel:'Continue';
+   err.textContent='';renderSummary();
+ }
+ function validStep(){
+   if(cur===0&&!val(CFG.serviceName)){err.textContent='Please choose a '+CFG.serviceNoun+' to continue.';return false}
+   if(cur===1&&!val('timing')){err.textContent='Please pick a preferred time — “first available” works too.';return false}
+   if(cur===2){
+     if(!val('name')){err.textContent='Please add your name.';return false}
+     if(val('phone').replace(/\D/g,'').length<10){err.textContent='Please add a 10-digit phone number so the team can reach you.';return false}
+   }
+   return true;
+ }
+ back.addEventListener('click',function(){if(cur>0)show(cur-1)});
+ next.addEventListener('click',function(){
+   if(!validStep())return;
+   if(cur<steps.length-1){show(cur+1);return}
+   finish();
+ });
+ form.addEventListener('submit',function(e){e.preventDefault();if(validStep()&&cur===steps.length-1)finish()});
+ form.addEventListener('change',renderSummary);form.addEventListener('input',renderSummary);
+ function finish(){
+   var s=val(CFG.serviceName),t=val('timing'),x=val('pref'),note=val('note'),
+       n=val('name'),p=val('phone');
+   var detail=[s,t,x,note].filter(Boolean).join(' · ');
+   var priceTxt=(CFG.prices&&CFG.prices[s])?' Published intro price: '+CFG.prices[s]+'.':'';
+   result.hidden=false;
+   if(CFG.action==='sms'){
+     var msg=encodeURIComponent(CFG.msgLead+" I'm "+n+". I'd like to book: "+detail+". My number is "+p+".");
+     result.innerHTML='<strong>Ready, '+esc(n)+' — nothing has been sent yet.</strong><br>'+esc(detail)+'<br><a class="btn" href="sms:'+CFG.phoneHref+'?&body='+msg+'">Tap to text this request to the shop</a> <a class="btn ghost" href="tel:'+CFG.phoneHref+'">Call '+CFG.phoneDisplay+'</a>';
+   }else if(CFG.action==='mailto'){
+     var body=encodeURIComponent("Hi, this is "+n+". I would like to order: "+detail+". My phone: "+p+".");
+     result.innerHTML='<strong>Ready, '+esc(n)+' — nothing was sent from this page.</strong><br>'+esc(detail)+'<br><a class="btn" href="mailto:'+CFG.email+'?subject=Order%20request&body='+body+'">Email your order instead</a> <a class="btn ghost" href="tel:'+CFG.phoneHref+'">Call '+CFG.phoneDisplay+'</a>';
+   }else if(CFG.action==='vagaro'){
+     result.innerHTML='<strong>Almost there, '+esc(n)+' — online requests aren’t connected yet, so nothing was sent.</strong><br>'+esc(detail)+'<br><a class="btn" href="'+CFG.vagaro+'" target="_blank" rel="noopener">Book on Vagaro</a> <a class="btn ghost" href="tel:'+CFG.phoneHref+'">Call '+CFG.phoneDisplay+'</a>';
+   }else{
+     result.innerHTML='<strong>Almost there, '+esc(n)+' — this preview form is not connected yet, so nothing was sent.</strong><br>'+esc(detail)+esc(priceTxt)+'<br><a class="btn" href="tel:'+CFG.phoneHref+'">Call '+CFG.phoneDisplay+' to confirm</a>';
+   }
+   result.scrollIntoView({behavior:'smooth',block:'center'});
+ }
+ show(0);
+})();
+</script>
+</body></html>
