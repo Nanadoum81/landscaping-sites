@@ -124,27 +124,101 @@ section{padding:72px 0}.photo-card img{height:420px}}
 .mobilebar a{flex:1;text-align:center;padding:16px;border-radius:999px;font-weight:900;text-decoration:none;box-shadow:0 14px 34px rgba(0,0,0,.3)}
 .mobilebar .call{background:#fff;color:#0B3520}.mobilebar .quote-b{background:#B7E33A;color:#0B3520}
 body{padding-bottom:84px}form,.sage{padding:30px 22px}}
+/* compact dynamic quote (Emmanuel 2026-12-15: old section too large) */
+.quote-compact{max-width:1080px;margin:0 auto;background:#0B3520;border-radius:32px;padding:28px;display:grid;grid-template-columns:.85fr 1.35fr;gap:26px;text-align:left;align-items:center;box-shadow:0 22px 50px rgba(11,53,32,.22)}
+.qc-intro{color:#e8f3df;padding:6px 4px}
+.qc-intro h3{color:#fff;font-size:clamp(1.7rem,3vw,2.3rem);margin:8px 0 10px}
+.qc-intro h3 em{color:#B7E33A}
+.qc-intro p{color:#c4dcc0;font-size:.95rem;margin-bottom:18px}
+.qc-sage{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+.qc-sage img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:3px solid #B7E33A;flex:none}
+.qc-sage b{color:#fff;display:block;line-height:1.2}
+.qc-sage span{color:#c4dcc0;font-size:.85rem;line-height:1.35;display:block}
+.qc-intro .btn{padding:12px 22px;font-size:.92rem}
+.qc-trust{margin-top:16px;font-size:.82rem;color:#9fc49a;font-weight:700}
+form.qc-form{background:#fff;border-radius:24px;padding:22px 22px 18px;box-shadow:none}
+.qc-top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:8px}
+.qc-step-label{font-size:.78rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#2f7a45;white-space:nowrap}
+.qc-bar{flex:1;height:6px;background:#e3ecd9;border-radius:99px;overflow:hidden}
+.qc-bar i{display:block;height:100%;width:33.3%;background:#B7E33A;border-radius:99px;transition:width .35s ease}
+.qc-q{font-family:Archivo,sans-serif;font-weight:800;font-size:1.18rem;color:#0B3520;margin:6px 0 14px}
+.qc-form.js .qpanel{display:none}
+.qc-form.js .qpanel.active{display:block;animation:qfade .3s ease}
+@keyframes qfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.qc-form.js .qpanel.active{animation:none}.qc-bar i{transition:none}}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:2px solid #dfe8d8;background:#FBFCF7;color:#23402f;border-radius:999px;padding:10px 16px;font:inherit;font-weight:800;font-size:.9rem;cursor:pointer;transition:.2s}
+.chip:hover{border-color:#14532D}
+.chip[aria-pressed="true"]{background:#14532D;border-color:#14532D;color:#fff}
+.qc-group-label{font-weight:800;font-size:.84rem;color:#23402f;margin:14px 0 8px}
+.qc-group-label:first-child{margin-top:0}
+.qc-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qc-form label{margin:10px 0 5px;font-size:.82rem}
+.qc-form input{padding:12px 14px;border-radius:13px}
+.qc-summary{background:#F0F6E4;border:1px solid #d7e6c2;color:#23402f;border-radius:14px;padding:10px 14px;font-size:.88rem;font-weight:700;margin:14px 0 4px}
+.qc-nav{display:flex;gap:10px;margin-top:16px}
+.qc-nav .btn{flex:1;text-align:center;border:0;cursor:pointer;font:inherit;font-weight:800;padding:13px 18px}
+.qc-back{background:#eef3e6;color:#14532D}
+.qc-nav .btn[hidden]{display:none}
+.qc-form .fine{margin-top:10px}
+@media(max-width:860px){.quote-compact{grid-template-columns:1fr;padding:20px;gap:18px}.qc-intro{text-align:center}.qc-sage{justify-content:center;text-align:left}}
+@media(max-width:560px){.qc-row{grid-template-columns:1fr}.chip{padding:9px 13px;font-size:.86rem}form.qc-form{padding:18px 16px 14px}.quote-compact{padding:18px 14px;border-radius:26px}.qc-intro h3{font-size:1.55rem;margin:4px 0 6px}.qc-intro p{display:none}.qc-sage{margin-bottom:12px}.qc-sage img{width:44px;height:44px}.qc-trust{display:none}.qc-q{font-size:1.05rem;margin-bottom:10px}.qc-nav .btn{white-space:nowrap;padding:13px 10px;font-size:.92rem}}
+
+.reveal{opacity:1;transition:.8s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:960px){nav.links{display:none;position:absolute;top:78px;left:16px;right:16px;background:#fff;border-radius:26px;flex-direction:column;padding:24px;box-shadow:0 20px 44px rgba(0,0,0,.2)}
+nav.links.open{display:flex}.burger{display:block}.nav .btn{display:none}
+.stats{grid-template-columns:repeat(2,1fr)}.split,.quote{grid-template-columns:1fr}
+.grid3,.why,.gallery{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}
+section{padding:72px 0}.photo-card img{height:420px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Phoenix Tree Service LLC","telephone":"+14807252616","email":"phoenixtreeservice@yahoo.com","address":{"@type":"PostalAddress","streetAddress":"761 W Riverside St","addressLocality":"Phoenix","addressRegion":"AZ","postalCode":"85041"},"areaServed":"Phoenix and surrounding areas","sameAs":["https://www.facebook.com/PhoenixTreeServiceLLC"]}</script>
-</head><body><div class="topbar">Tree down or leaning? Emergency tree services — <a href="tel:+14807252616">Call (480) 725-2616</a></div>
+<style>/*photo-fit-content-2026-12-15*/html,body{overflow-x:clip}img{max-width:100%}
+.hero{max-width:1180px;margin-left:auto;margin-right:auto;min-height:min(92vh,780px)}
+.hero .bg{animation:none;object-position:center 38%}
+.band{max-width:1180px;margin-left:auto;margin-right:auto}
+.band img{height:460px;object-position:center 40%}
+.card img{height:300px;object-position:center 40%}
+.photo-card img{height:520px}
+.gallery img{height:360px}
+.pagehero{max-width:1180px;margin-left:auto;margin-right:auto;overflow:hidden}
+.pagehero img{height:min(58vh,560px);min-height:380px;object-position:center 40%}
+@media(max-width:700px){.hero{min-height:650px}.hero .inner{padding:150px 20px 70px}.band img{height:420px}.card img{height:300px}.photo-card img{height:420px}.gallery img{height:340px}.pagehero img{height:420px;min-height:0}}
+</style><style>/*photo-fit-2*/.band{max-width:980px}.band img{height:560px}.pagehero{max-width:980px}.pagehero img{height:540px}@media(max-width:700px){.hero{margin-left:8px;margin-right:8px;min-height:0}.hero .inner{padding:128px 18px 54px}.band img{height:460px}.pagehero img{height:440px}}</style></head><body><div class="topbar">Tree down or leaning? Emergency tree services — <a href="tel:+14807252616">Call (480) 725-2616</a></div>
 <header><div class="nav"><a class="brand" href="../"><img data-a="logo.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Phoenix Tree Service logo"><span><b>Phoenix Tree Service</b><small>Phoenix, Arizona</small></span></a>
 <nav class="links"><a href="../services/">Services</a><a href="../about/">About</a><a href="../gallery/">Our Work</a><a href="../reviews/">Reviews</a><a href="../faq/">FAQ</a><a href="../contact/">Contact</a></nav>
 <a class="btn btn-lime" href="../book/">Free Quote</a><button class="burger" aria-label="Menu">Menu</button></div></header><div class="pagehero"><img data-a="photo-03.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Stump grinding"><div class="shade">
 <p class="eyebrow" style="color:#B7E33A">Free quote</p><h1>Book your <em>free quote</em></h1>
 <p style="max-width:640px;margin:20px auto 30px;color:#eef6e6;font-size:1.12rem">Tell us about the tree. The crew looks in person and gives you your number before any work begins.</p>
-<div class="cta-row"><a class="btn btn-lime" href="../book/">Get My Free Quote</a><a class="btn btn-ghost" href="tel:+14807252616">Call (480) 725-2616</a></div></div></div><section><div class="wrap"><div class="quote"><form id="quote-form"><h3>Book your <em>free quote</em></h3>
-<p>Tell us about the tree. Submitting opens an email addressed to our crew — press send and we will get back to you to schedule a look in person.</p>
-<label for="name">Your name</label><input id="name" name="name" required autocomplete="name">
-<label for="phone">Phone</label><input id="phone" name="phone" type="tel" required autocomplete="tel">
+<div class="cta-row"><a class="btn btn-lime" href="../book/">Get My Free Quote</a><a class="btn btn-ghost" href="tel:+14807252616">Call (480) 725-2616</a></div></div></div><section style="padding:56px 0"><div class="wrap"><div class="quote-compact">
+<div class="qc-intro"><p class="eyebrow" style="color:#B7E33A">Free quote · 60 seconds</p>
+<h3>Tell us about <em>your tree</em></h3>
+<p>Three quick taps. The crew looks in person and gives you your number before any work begins — never guessed over the phone.</p>
+<div class="qc-sage"><img data-a="sage.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Sage, Phoenix Tree Service front desk"><span><b>Meet Sage</b><span>Your front desk on this page — here to help you book.</span></span></div>
+<a class="btn btn-lime" href="tel:+14807252616">Call (480) 725-2616</a>
+<p class="qc-trust">★ 100% recommend · 23 Facebook recommendations</p></div>
+<form class="qc-form" id="quote-form" novalidate>
+<div class="qc-top"><span class="qc-step-label">Step 1 of 3</span><span class="qc-bar"><i></i></span></div>
+<div class="qpanel active"><p class="qc-q">What needs doing?</p><div class="chips"><button type="button" class="chip" data-group="service" data-value="Emergency Tree Services" aria-pressed="false">Emergency Tree Services</button><button type="button" class="chip" data-group="service" data-value="Tree Removal & Felling" aria-pressed="false">Tree Removal & Felling</button><button type="button" class="chip" data-group="service" data-value="Trimming & Pruning" aria-pressed="false">Trimming & Pruning</button><button type="button" class="chip" data-group="service" data-value="Crown Reduction" aria-pressed="false">Crown Reduction</button><button type="button" class="chip" data-group="service" data-value="Stump Grinding & Removal" aria-pressed="false">Stump Grinding & Removal</button><button type="button" class="chip" data-group="service" data-value="Hedge Trimming & Maintenance" aria-pressed="false">Hedge Trimming & Maintenance</button><button type="button" class="chip" data-group="service" data-value="Something else" aria-pressed="false">Something else</button></div></div>
+<div class="qpanel"><p class="qc-q" id="qc-prompt">Tell us a little more about it.</p>
+<p class="qc-group-label">How urgent is it?</p><div class="chips">
+<button type="button" class="chip" data-group="urgency" data-value="Emergency — needs attention now" aria-pressed="false">Emergency now</button>
+<button type="button" class="chip" data-group="urgency" data-value="This week" aria-pressed="false">This week</button>
+<button type="button" class="chip" data-group="urgency" data-value="Planning ahead" aria-pressed="false">Planning ahead</button></div>
+<p class="qc-group-label">Tree size</p><div class="chips">
+<button type="button" class="chip" data-group="size" data-value="Small tree" aria-pressed="false">Small</button>
+<button type="button" class="chip" data-group="size" data-value="Medium tree" aria-pressed="false">Medium</button>
+<button type="button" class="chip" data-group="size" data-value="Large tree" aria-pressed="false">Large</button>
+<button type="button" class="chip" data-group="size" data-value="Not sure of size" aria-pressed="false">Not sure</button></div>
+<label for="message">Anything else? (optional)</label><input id="message" name="message" placeholder="e.g. leaning over the roof, back yard gate access"></div>
+<div class="qpanel"><p class="qc-q">Where do we send your quote?</p>
+<div class="qc-row"><div><label for="name">Your name</label><input id="name" name="name" required autocomplete="name"></div>
+<div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" required autocomplete="tel"></div></div>
 <label for="email">Email (optional)</label><input id="email" name="email" type="email" autocomplete="email">
-<label for="service">What do you need?</label><select id="service" name="service"><option>Emergency Tree Services</option><option>Tree Removal & Felling</option><option>Trimming & Pruning</option><option>Crown Reduction</option><option>Stump Grinding & Removal</option><option>Hedge Trimming & Maintenance</option><option>Something else</option></select>
-<label for="message">Tell us about the tree</label><textarea id="message" name="message" rows="4" placeholder="Where is it, how big, what is it doing?"></textarea>
-<button class="btn btn-lime" type="submit">Send My Free Quote Request</button>
-<p class="fine" id="form-note">No prices guessed over the phone — your quote is free and given in person.</p></form>
-<aside class="sage"><img data-a="sage.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Sage, Phoenix Tree Service front desk">
-<p class="eyebrow" style="color:#B7E33A">Meet Sage</p><h3>Your front desk, <em>on this page</em></h3>
-<p>Sage is the Phoenix Tree Service assistant who helps you book a free quote and answers questions about our services. For anything urgent — a tree on a home, a limb about to fall — calling is always fastest.</p>
-<a class="btn btn-lime" href="tel:+14807252616">Call (480) 725-2616</a></aside></div></div></section><footer><img class="logo" data-a="logo.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Phoenix Tree Service logo">
+<p class="qc-summary">Your free quote — priced in person, no obligation.</p></div>
+<input type="hidden" id="service" name="service" value="">
+<div class="qc-nav"><button type="button" class="btn qc-back" hidden>← Back</button><button type="button" class="btn btn-green qc-next">Continue →</button><button class="btn btn-lime qc-submit" type="submit">Send My Free Quote</button></div>
+<p class="fine" id="form-note">Submitting opens an email to our crew — press send and we will schedule a look in person.</p></form></div></div></section><!-- photo-fit-content-2026-12-15 --><section style="max-width:1120px;margin:0 auto;padding:72px 22px;box-sizing:border-box;text-align:center"><p style="letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;font-weight:700;opacity:.65;margin:0 0 12px">A better quote request</p><h2 style="font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.15;margin:0 auto 34px;max-width:760px">What to include</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px"><div style="background:rgba(120,120,120,.09);border:1px solid rgba(120,120,120,.22);border-radius:20px;padding:26px 22px;text-align:center"><h3 style="margin:0 0 10px;font-size:1.25rem">The service</h3><p style="margin:0;line-height:1.65;opacity:.85">Removal, trimming, crown reduction, stump grinding, hedge work — or “not sure” if you want the crew’s eyes on it.</p></div><div style="background:rgba(120,120,120,.09);border:1px solid rgba(120,120,120,.22);border-radius:20px;padding:26px 22px;text-align:center"><h3 style="margin:0 0 10px;font-size:1.25rem">The tree</h3><p style="margin:0;line-height:1.65;opacity:.85">Where it stands, roughly how big it is, and anything it hangs over — roof, fence, pool or power lines.</p></div><div style="background:rgba(120,120,120,.09);border:1px solid rgba(120,120,120,.22);border-radius:20px;padding:26px 22px;text-align:center"><h3 style="margin:0 0 10px;font-size:1.25rem">How to reach you</h3><p style="margin:0;line-height:1.65;opacity:.85">A phone number the crew can call back on. Prefer to talk? Call (480) 725-2616.</p></div></div></section><footer><img class="logo" data-a="logo.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Phoenix Tree Service logo">
 <h3>Phoenix Tree Service <em>LLC</em></h3>
 <p>761 W Riverside St, Phoenix, AZ 85041<br><a href="tel:+14807252616">(480) 725-2616</a> · <a href="mailto:phoenixtreeservice@yahoo.com">phoenixtreeservice@yahoo.com</a><br>Serving Phoenix &amp; surrounding areas — residential &amp; commercial.</p>
 <div class="fnav"><a href="../services/">Services</a><a href="../about/">About</a><a href="../gallery/">Our Work</a><a href="../reviews/">Reviews</a><a href="../faq/">FAQ</a><a href="../book/">Free Quote</a><a href="https://www.facebook.com/PhoenixTreeServiceLLC" target="_blank" rel="noopener">Facebook</a></div>
@@ -154,8 +228,22 @@ body{padding-bottom:84px}form,.sage{padding:30px 22px}}
 document.querySelector('.burger')?.addEventListener('click',()=>document.querySelector('nav.links').classList.toggle('open'));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-document.getElementById('quote-form')?.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);
-const body=`Name: ${f.get('name')}%0APhone: ${f.get('phone')}%0AEmail: ${f.get('email')||'-'}%0AService: ${f.get('service')}%0A%0A${encodeURIComponent(f.get('message')||'')}`;
-window.location.href=`mailto:phoenixtreeservice@yahoo.com?subject=${encodeURIComponent('Free quote request — '+f.get('service'))}&body=${body}`;
-document.getElementById('form-note').textContent='Your email app should open with the request addressed to us — just press send. Prefer to talk? Call (480) 725-2616.';});
+const qf=document.getElementById('quote-form');
+if(qf){qf.classList.add('js');
+const panels=[...qf.querySelectorAll('.qpanel')];let step=0;
+const state={service:'',urgency:'',size:''};
+const prompts={'Emergency Tree Services':'Is anyone or anything at risk right now?','Tree Removal & Felling':'How big is the tree coming down?','Trimming & Pruning':'What does the canopy need most?','Crown Reduction':'What is worrying you about the canopy?','Stump Grinding & Removal':'What is left in the ground?','Hedge Trimming & Maintenance':'What needs keeping sharp?','Something else':'Tell us a little more about it.'};
+const bar=qf.querySelector('.qc-bar i'),label=qf.querySelector('.qc-step-label'),back=qf.querySelector('.qc-back'),next=qf.querySelector('.qc-next'),summary=qf.querySelector('.qc-summary');
+function show(n){step=Math.max(0,Math.min(2,n));panels.forEach((p,i)=>p.classList.toggle('active',i===step));bar.style.width=((step+1)/3*100)+'%';label.textContent='Step '+(step+1)+' of 3';back.hidden=step===0;next.hidden=step===2;qf.querySelector('.qc-submit').hidden=step!==2;qf.querySelector('[type=submit]').hidden=step!==2;
+if(step===1&&state.service)qf.querySelector('#qc-prompt').textContent=prompts[state.service]||prompts['Something else'];
+if(step===2)summary.textContent='Your free quote: '+(state.service||'Tree work')+(state.urgency?' · '+state.urgency:'')+(state.size?' · '+state.size:'')+' — priced in person, no obligation.';}
+qf.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{const g=ch.dataset.group;qf.querySelectorAll('.chip[data-group="'+g+'"]').forEach(c=>c.setAttribute('aria-pressed','false'));ch.setAttribute('aria-pressed','true');state[g]=ch.dataset.value;
+if(g==='service'){qf.querySelector('#service').value=ch.dataset.value;setTimeout(()=>show(1),220);}}));
+back.addEventListener('click',()=>show(step-1));next.addEventListener('click',()=>show(step+1));show(0);
+qf.addEventListener('submit',e=>{e.preventDefault();
+if(!qf.querySelector('#name').value.trim()||!qf.querySelector('#phone').value.trim()){show(2);qf.reportValidity();return;}
+const f=new FormData(qf);const details=[state.urgency,state.size,f.get('message')].filter(Boolean).join(' · ');
+const body=`Name: ${f.get('name')}%0APhone: ${f.get('phone')}%0AEmail: ${f.get('email')||'-'}%0AService: ${f.get('service')||state.service}%0A%0A${encodeURIComponent(details)}`;
+window.location.href=`mailto:phoenixtreeservice@yahoo.com?subject=${encodeURIComponent('Free quote request — '+(f.get('service')||state.service||'Tree work'))}&body=${body}`;
+document.getElementById('form-note').textContent='Your email app should open with the request addressed to us — just press send. Prefer to talk? Call (480) 725-2616.';});}
 </script><script src="../assets/assets-data.js"></script><script>document.querySelectorAll('img[data-a]').forEach(function(i){i.src=window.PTS_ASSETS[i.dataset.a]});</script></body></html>
