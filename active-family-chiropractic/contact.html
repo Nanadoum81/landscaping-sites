@@ -309,7 +309,7 @@ var bf=document.getElementById('bookForm');if(bf)bf.addEventListener('submit',fu
   if(!f.consent.checked){err.textContent='Please check the consent box so we may contact you about this request.';f.consent.focus();return;}
  err.textContent='';
  var parts=name.split(' '),firstName=parts[0],lastName=parts.slice(1).join(' ');
- fetch(BOOKING_WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({first_name:firstName,last_name:lastName,email:email,phone:phone,appointment_interest:f.service.value,preferred_time:f.preferred_time.value.trim(),contact_consent:true,source:'Active Family website appointment form'})}).then(function(res){
+ fetch(BOOKING_WEBHOOK,{method:'POST',body:new URLSearchParams({first_name:firstName,last_name:lastName,email:email,phone:phone,appointment_interest:f.service.value,preferred_time:f.preferred_time.value.trim(),contact_consent:'true',source:'Active Family website appointment form'})}).then(function(res){
    if(!res.ok)throw new Error('HTTP '+res.status);
    document.getElementById('successText').textContent='Thanks, '+firstName+'. Your request for the '+f.service.value+' has been sent to Active Family Chiropractic. We will contact you at '+phone+' to confirm your time. Need us sooner? Call (602) 712-9444 or talk to Maya in the corner.';
    f.style.display='none';var s=document.getElementById('formSuccess');s.classList.add('show');s.scrollIntoView({behavior:'smooth',block:'center'});
