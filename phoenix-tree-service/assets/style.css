@@ -207,3 +207,5 @@ footer img.logo{width:88px;height:88px;margin:0 auto 16px;border:3px solid rgba(
 .note-box b{color:var(--deep)}
 @media(max-width:640px){.hero.home{margin:8px;border-radius:28px;min-height:calc(100svh - 130px);padding:64px 0 44px}.hero-proof .hp-txt{text-align:center}.hero-scroll{display:none}.hero.home .trust{display:none}.hero.home .lead{font-size:1.02rem}.hero.home h1{font-size:clamp(2.6rem,12vw,3.4rem)}}
 @media(max-width:640px){.foot-grid{grid-template-columns:1fr 1fr;gap:30px 18px;padding:48px 0 36px}.foot-brand,.foot-sage{grid-column:1/-1}footer{padding-bottom:86px}.sec.compact{padding:52px 0}}
+/* compact-review-cards 2026-12-15 */
+.review-big{max-width:640px;margin-top:28px;padding:26px 28px;border-radius:20px;text-align:center}.review-big .big{font-size:clamp(2rem,4vw,2.8rem);margin:6px 0}.stars{font-size:1.05rem;letter-spacing:3px}.stats{gap:14px;margin-top:28px;max-width:980px;margin-left:auto;margin-right:auto}.stat{padding:18px 12px;border-radius:16px}.stat b{font-size:1.7rem}@media(max-width:640px){.review-big{padding:22px 18px}}
