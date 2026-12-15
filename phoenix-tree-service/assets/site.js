@@ -157,3 +157,5 @@ document.querySelectorAll('.wizard').forEach(function(wiz){
  if(restart)restart.addEventListener('click',function(){show(1);});
  refresh(); show(1);
 });
+
+(function(){var v=document.querySelector('.hero-video');if(!v)return;if(window.__HERO_VIDEO_B64&&!v.currentSrc){try{var bin=atob(window.__HERO_VIDEO_B64),arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);v.src=URL.createObjectURL(new Blob([arr],{type:'video/mp4'}));}catch(e){}}if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}else{v.play().catch(function(){});}})();

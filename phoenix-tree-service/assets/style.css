@@ -179,6 +179,7 @@ footer img.logo{width:88px;height:88px;margin:0 auto 16px;border:3px solid rgba(
 /* ===== Florax home-video hero (owner-locked reference) ===== */
 .hero.home{margin:14px;border-radius:38px;min-height:calc(100svh - 150px);display:flex;align-items:center;padding:96px 0 54px;isolation:isolate}
 .hero.home::after{background:linear-gradient(180deg,rgba(7,42,32,.66),rgba(7,42,32,.42) 42%,rgba(7,42,32,.86));z-index:1}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;z-index:0}
 .hero-slides{position:absolute;inset:0;z-index:0}
 .hero-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;opacity:0;animation:heroVideo 24s ease-in-out infinite;will-change:opacity,transform}
 .hero-slide.s2{animation-delay:8s}.hero-slide.s3{animation-delay:16s}
