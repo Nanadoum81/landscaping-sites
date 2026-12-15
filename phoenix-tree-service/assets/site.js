@@ -3,6 +3,29 @@
 if(window.__IMGS){document.querySelectorAll('img[src*="assets/"]').forEach(function(im){var m=im.getAttribute('src').match(/assets\/([a-z0-9-]+)\.jpg/);if(m&&window.__IMGS[m[1]])im.src=window.__IMGS[m[1]];});var fv=document.querySelector('link[rel="icon"]');if(fv&&window.__IMGS.logo)fv.href=window.__IMGS.logo;}
 document.querySelectorAll('.menu-btn').forEach(b=>b.addEventListener('click',()=>document.querySelector('.links').classList.toggle('open')));
 document.querySelectorAll('[data-year]').forEach(el=>el.textContent=new Date().getFullYear());
+/* Florax video hero: real crew photos in motion. Video ships as a data URI in
+   hero-video.js (UTF-8, snapshot-publishable) and lazy-loads after page load;
+   the animated photo slides underneath are the instant poster/fallback. */
+(function(){
+ var v=document.querySelector('.hero-video'); if(!v)return;
+ if(window.__IMGS&&window.__IMGS['photo-06'])v.poster=window.__IMGS['photo-06'];
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(navigator.connection&&navigator.connection.saveData)return;
+ function load(){
+  var sc=document.createElement('script'); sc.src='assets/hero-video.js';
+  sc.onload=function(){
+   if(!window.__HERO_VIDEO_B64)return;
+   try{var bin=atob(window.__HERO_VIDEO_B64),arr=new Uint8Array(bin.length);
+   for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+   v.src=URL.createObjectURL(new Blob([arr],{type:'video/mp4'}));}catch(e){return;}
+   v.addEventListener('playing',function(){v.classList.add('playing');},{once:true});
+   var pr=v.play(); if(pr)pr.catch(function(){});
+  };
+  document.body.appendChild(sc);
+ }
+ if(document.readyState==='complete')setTimeout(load,350);
+ else window.addEventListener('load',function(){setTimeout(load,350);});
+})();
 
 /* Sage panel: try the live chat widget, never fake it */
 (function(){
@@ -157,5 +180,3 @@ document.querySelectorAll('.wizard').forEach(function(wiz){
  if(restart)restart.addEventListener('click',function(){show(1);});
  refresh(); show(1);
 });
-
-(function(){var v=document.querySelector('.hero-video');if(!v)return;if(window.__HERO_VIDEO_B64&&!v.currentSrc){try{var bin=atob(window.__HERO_VIDEO_B64),arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);v.src=URL.createObjectURL(new Blob([arr],{type:'video/mp4'}));}catch(e){}}if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}else{v.play().catch(function(){});}})();
