@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nanadoum81.github.io/landscaping-sites/kore-pilates/sitemap.xml
