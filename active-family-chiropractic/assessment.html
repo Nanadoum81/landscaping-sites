@@ -377,4 +377,25 @@ setInterval(function(){if(!document.body.classList.contains('maya-open'))return;
   els.forEach(function(e){var r=e.getBoundingClientRect();if(r.width>220&&r.height>220)open=true;});}});
  if(!open)document.body.classList.remove('maya-open');},700);})();
 </script>
+
+<style id="afc-mobile-clean">
+@media(max-width:760px){
+ body{text-align:center!important}
+ header,header *,nav,section,section *,footer,footer *,main,main *{text-align:center!important}
+ header img,footer img,section img,main img{margin-left:auto!important;margin-right:auto!important}
+ header a,nav a{justify-content:center!important}
+ ul,ol{list-style-position:inside!important;padding-left:0!important}
+ .frow,label{display:block!important}
+ input,select,textarea{text-align:center!important}
+ section{padding-left:20px!important;padding-right:20px!important}
+}
+</style>
+
+<style id="afc-mobile-logo-center">
+@media(max-width:760px){
+ .nav{flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:8px!important;padding:12px 16px!important}
+ .logo{display:block!important;margin:0 auto!important;text-align:center!important}
+ .logo img{display:block!important;margin:0 auto!important}
+}
+</style>
 </body></html>
