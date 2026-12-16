@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://nanadoum81.github.io/landscaping-sites/desert-rose-landscaping/sitemap.xml
