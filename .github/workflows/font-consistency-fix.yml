@@ -1,0 +1,26 @@
+name: Font consistency fix (one-time)
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/font-consistency-fix.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Normalize to max 2 fonts (Florax, Chip, Gonzalez; Kore/Sonoran/Salinas untouched)
+        run: |
+          perl -i -pe 's/&family=Instrument\+Serif[^&"]*//g; s/Instrument Serif/Archivo/g' phoenix-tree-service-florax/index.html phoenix-tree-service-florax/*/index.html
+          perl -i -pe 's/--serif:[^;]+;/--serif:Georgia,serif;/g; s/--sans:[^;]+;/--sans:system-ui,sans-serif;/g' chip-off-the-old-block/assets/css/style.css gonzalez-tapia-landscaping/css/styles.css
+          grep -R -i 'Instrument Serif' phoenix-tree-service-florax || echo 'CLEAN Florax'
+          grep -h -o -- '--serif:[^;]*;\|--sans:[^;]*;' chip-off-the-old-block/assets/css/style.css gonzalez-tapia-landscaping/css/styles.css
+      - name: Commit and self-delete workflow
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          rm .github/workflows/font-consistency-fix.yml
+          git add -A
+          git commit -m 'Font consistency: Florax Archivo+Manrope; Chip/Gonzalez Georgia+system-ui (max 2 fonts)'
+          git push
