@@ -323,7 +323,7 @@ function openMaya(){
   var tries=0;
   (function attempt(){
     var b=mayaBubble();
-    if(b){b.click();return;}
+    if(b){if(window.__mayaReveal)window.__mayaReveal();b.click();return;}
     if(++tries<15){setTimeout(attempt,300);return;}
     var bk=document.getElementById('book');if(bk)bk.scrollIntoView({behavior:'smooth'});else location.href='contact.html#book';
   })();
@@ -340,4 +340,21 @@ function openMaya(){
 <button id="mayaGo" type="button" onclick="document.getElementById('mayaPrivacy').classList.remove('show');openMaya()">Continue to Maya</button></div>
 </div></div>
 
-<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b218ecf0ef7bf1ff98f85bf"></script></body></html>
+<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b218ecf0ef7bf1ff98f85bf"></script>
+<style id="maya-single-widget">
+#mayaTrigger .maya-photo{width:48px;height:48px;border-radius:14px;object-fit:cover;object-position:center 20%;background:#FFF8EA;border:2px solid #EAC36B;flex:0 0 auto;display:block}
+chat-widget,voice-widget{visibility:hidden!important;pointer-events:none!important}
+body.maya-open chat-widget,body.maya-open voice-widget{visibility:visible!important;pointer-events:auto!important}
+body.maya-open #mayaTrigger{display:none!important}
+</style>
+<script id="maya-single-widget-js">
+(function(){var openedAt=0;
+window.__mayaReveal=function(){document.body.classList.add('maya-open');openedAt=Date.now();};
+setInterval(function(){if(!document.body.classList.contains('maya-open'))return;
+ if(Date.now()-openedAt<4000)return;
+ var hosts=document.querySelectorAll('chat-widget,voice-widget'),open=false;
+ hosts.forEach(function(h){if(h.shadowRoot){var els=h.shadowRoot.querySelectorAll('[aria-expanded="true"],iframe,[class*="open"],[class*="Open"],[class*="panel"],[class*="Panel"]');
+  els.forEach(function(e){var r=e.getBoundingClientRect();if(r.width>220&&r.height>220)open=true;});}});
+ if(!open)document.body.classList.remove('maya-open');},700);})();
+</script>
+</body></html>
